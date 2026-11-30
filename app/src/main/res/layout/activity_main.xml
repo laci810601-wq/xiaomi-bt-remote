@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Csatlakozási sáv -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1E1E1E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Nincs csatlakoztatva"
+            android:textColor="#FF5252"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#2E7D32"
+            android:text="Csatlakozás"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Felső sor: Ki/Be, Bemenet (Forrás), Beállítások -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnPower"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="#C62828"
+            android:text="KI / BE"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnInput"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="#2C2C2C"
+            android:text="BEMENET"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:backgroundTint="#2C2C2C"
+            android:text="BEÁLLÍTÁS"
+            android:textColor="#FFFFFF" />
+    </LinearLayout>
+
+    <!-- Gyorsgombok: Netflix és YouTube -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnNetflix"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="#E50914"
+            android:text="NETFLIX"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnYoutube"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:backgroundTint="#FF0000"
+            android:text="YOUTUBE"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Navigációs D-Pad (Fel, Le, Balra, Jobbra, OK) -->
+    <GridLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:columnCount="3"
+        android:rowCount="3">
+
+        <Space android:layout_width="84dp" android:layout_height="84dp" />
+
+        <Button
+            android:id="@+id/btnUp"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_margin="4dp"
+            android:backgroundTint="#2C2C2C"
+            android:text="▲"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp" />
+
+        <Space android:layout_width="84dp" android:layout_height="84dp" />
+
+        <Button
+            android:id="@+id/btnLeft"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_margin="4dp"
+            android:backgroundTint="#2C2C2C"
+            android:text="◀"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp" />
+
+        <Button
+            android:id="@+id/btnOk"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_margin="4dp"
+            android:backgroundTint="#424242"
+            android:text="OK"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnRight"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_margin="4dp"
+            android:backgroundTint="#2C2C2C"
+            android:text="▶"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp" />
+
+        <Space android:layout_width="84dp" android:layout_height="84dp" />
+
+        <Button
+            android:id="@+id/btnDown"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:layout_margin="4dp"
+            android:backgroundTint="#2C2C2C"
+            android:text="▼"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp" />
+
+        <Space android:layout_width="84dp" android:layout_height="84dp" />
+    </GridLayout>
+
+    <!-- Alsó sor: Vissza és Home -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:backgroundTint="#2C2C2C"
+            android:text="↩ VISSZA"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnHome"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:backgroundTint="#2C2C2C"
+            android:text="⌂ HOME"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+</LinearLayout>
