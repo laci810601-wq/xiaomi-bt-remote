@@ -30,9 +30,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvStatus: TextView
     private lateinit var btnConnect: Button
 
-    // Standard HID Descriptor: Keyboard (ID 1) + Consumer Control (ID 2)
     private val hidDescriptor = byteArrayOf(
-        // Report ID 1: Keyboard
         0x05, 0x01, 0x09, 0x06, 0xA1.toByte(), 0x01,
         0x85.toByte(), 0x01,
         0x05, 0x07, 0x19, 0xE0.toByte(), 0x29, 0xE7.toByte(),
@@ -41,7 +39,6 @@ class MainActivity : AppCompatActivity() {
         0x95.toByte(), 0x06, 0x75, 0x08, 0x15, 0x00, 0x25, 0x65,
         0x05, 0x07, 0x19, 0x00, 0x29, 0x65, 0x81.toByte(), 0x00,
         0xC0.toByte(),
-        // Report ID 2: Consumer Control (TV Remote keys)
         0x05, 0x0C, 0x09, 0x01, 0xA1.toByte(), 0x01,
         0x85.toByte(), 0x02,
         0x15, 0x00, 0x26, 0xFF.toByte(), 0x03,
@@ -80,7 +77,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 100 && grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+        if (requestCode == 100 && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
             initHidProfile()
         }
     }
@@ -148,23 +145,20 @@ class MainActivity : AppCompatActivity() {
                 .show()
         }
 
-        // Navigáció (Keyboard HID codes)
         findViewById<Button>(R.id.btnUp).setOnClickListener { sendKey(0x52) }
         findViewById<Button>(R.id.btnDown).setOnClickListener { sendKey(0x51) }
         findViewById<Button>(R.id.btnLeft).setOnClickListener { sendKey(0x50) }
         findViewById<Button>(R.id.btnRight).setOnClickListener { sendKey(0x4F) }
         findViewById<Button>(R.id.btnOk).setOnClickListener { sendKey(0x28) }
 
-        // Consumer Control (TV vezérlő kódok)
         findViewById<Button>(R.id.btnPower).setOnClickListener { sendConsumer(0x0030) }
         findViewById<Button>(R.id.btnHome).setOnClickListener { sendConsumer(0x0223) }
         findViewById<Button>(R.id.btnBack).setOnClickListener { sendConsumer(0x0224) }
         findViewById<Button>(R.id.btnInput).setOnClickListener { sendConsumer(0x01BB) }
         findViewById<Button>(R.id.btnSettings).setOnClickListener { sendConsumer(0x0065) }
 
-        // Netflix és YouTube gyorsindítás (Android TV billentyűkombinációk)
-        findViewById<Button>(R.id.btnNetflix).setOnClickListener { sendKeyWithMod(0x04, 0x11) } // Alt+N / App launch
-        findViewById<Button>(R.id.btnYoutube).setOnClickListener { sendKeyWithMod(0x04, 0x1C) } // Alt+Y / App launch
+        findViewById<Button>(R.id.btnNetflix).setOnClickListener { sendKeyWithMod(0x04, 0x11) }
+        findViewById<Button>(R.id.btnYoutube).setOnClickListener { sendKeyWithMod(0x04, 0x1C) }
     }
 
     @SuppressLint("MissingPermission")
